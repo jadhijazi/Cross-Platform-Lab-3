@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherNow - Real-Time Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>WeatherNow</h1>
+            <p class="subtitle">Real-Time Weather Dashboard</p>
+        </header>
+
+        
+        <div id="error-banner" class="error-banner hidden">
+            <span id="error-message"></span>
+            <button id="retry-btn" class="retry-btn">Retry</button>
+            <button class="close-btn" onclick="closeErrorBanner()">&times;</button>
+        </div>
+
+
+        <section class="search-section">
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    id="search-input" 
+                    class="search-input" 
+                    placeholder="Enter city name (e.g., London, Tokyo, New York)"
+                    aria-label="Search for a city"
+                >
+                <button id="search-btn" class="search-btn">Search</button>
+            </div>
+            <div id="validation-message" class="validation-message hidden"></div>
+        </section>
+
+       
+        <section class="current-weather-section">
+            <div class="current-weather-card">
+                <div class="weather-header">
+                    <div class="city-time">
+                        <h2 id="city-name" class="skeleton skeleton-text">City Name</h2>
+                        <p id="local-time" class="skeleton skeleton-text">Local Time</p>
+                    </div>
+                    <div id="weather-icon" class="weather-icon-large skeleton skeleton-icon">📍</div>
+                </div>
+
+                <div class="weather-main">
+                    <div class="temperature-display">
+                        <span id="current-temp" class="skeleton skeleton-temp">--°C</span>
+                        <span id="weather-desc" class="skeleton skeleton-text">Loading...</span>
+                    </div>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Humidity</span>
+                        <span id="humidity" class="skeleton skeleton-text">--%</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Wind Speed</span>
+                        <span id="windspeed" class="skeleton skeleton-text">-- km/h</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+       
+        <section class="forecast-section">
+            <h3 class="forecast-title">7-Day Forecast</h3>
+            <div class="forecast-grid" id="forecast-grid">
+            </div>
+        </section>
+    </div>
+
+   
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
